@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АдГ — Альтернатива для Гимназии | Официальный сайт партии</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        adg: {
+                            green: '#008751',
+                            greenDark: '#005c36',
+                            greenLight: '#e6f4ed',
+                            red: '#e53935',
+                            redHover: '#c62828',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #008751 0%, #005c36 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#008751 0.5px, transparent 0.5px), radial-gradient(#008751 0.5px, #f8fafc 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.jpg" alt="АдГ Логотип" class="h-10 w-auto">
+                <div class="hidden sm:flex flex-col border-l border-slate-200 pl-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Партия</span>
+                    <span class="text-xs font-extrabold text-adg-green tracking-wide uppercase">Альтернатива для Гимназии</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-medium text-sm text-slate-600">
+                <a href="#about" class="hover:text-adg-green transition-colors">О нас</a>
+                <a href="#ideas" class="hover:text-adg-green transition-colors">Идеи и Парламент</a>
+                <a href="#members" class="hover:text-adg-green transition-colors">Участники</a>
+                <a href="#bot" onclick="switchTab(1)" class="hover:text-adg-green transition-colors">Приемная & Опросы</a>
+                <a href="classes.html" class="hover:text-adg-green transition-colors">Занятия</a>
+                <a href="events.html" class="hover:text-adg-green transition-colors">Мероприятия</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <!-- Action Button -->
+                <a href="#bot" onclick="switchTab(1)" class="hidden sm:inline-flex bg-adg-green hover:bg-adg-greenDark text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-all shadow-md hover:shadow-lg items-center gap-2">
+                    <i class="fas fa-paper-plane text-xs"></i>
+                    <span>Предложить идею</span>
+                </a>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-adg-green p-2 focus:outline-none" aria-label="Открыть меню">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2">
+            <a href="#about" class="block py-2 text-slate-700 font-medium hover:text-adg-green">О нас</a>
+            <a href="#ideas" class="block py-2 text-slate-700 font-medium hover:text-adg-green">Идеи и Парламент</a>
+            <a href="#members" class="block py-2 text-slate-700 font-medium hover:text-adg-green">Участники</a>
+            <a href="classes.html" class="block py-2 text-slate-700 font-medium hover:text-adg-green">Занятия</a>
+            <a href="events.html" class="block py-2 text-slate-700 font-medium hover:text-adg-green">Мероприятия</a>
+            <a href="#bot" onclick="switchTab(1)" class="block py-2 text-slate-700 font-medium hover:text-adg-green">Приемная & Опросы</a>
+            <a href="#bot" onclick="switchTab(1)" class="w-full mt-2 text-center bg-adg-green hover:bg-adg-greenDark text-white py-3 rounded-xl font-semibold block transition-colors">
+                Предложить идею / Жалобу
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="about" class="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100 py-16 lg:py-24 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                  <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-none">
+                        Альтернатива для <span class="gradient-text">Гимназии</span>
+                    </h1>
+
+                    <p class="text-lg text-slate-600 max-w-2xl font-normal leading-relaxed">
+                        Мы объединяем учеников ради реальных изменений!
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#ideas" class="w-full sm:w-auto px-8 py-4 bg-adg-green hover:bg-adg-greenDark text-white font-bold rounded-xl shadow-lg shadow-adg-green/20 hover:shadow-xl transition-all text-center flex items-center justify-center gap-2">
+                            <span>Наша программа</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#bot" class="w-full sm:w-auto px-8 py-4 bg-white border border-slate-300 hover:border-adg-green text-slate-700 hover:text-adg-green font-bold rounded-xl shadow-sm hover:shadow-md transition-all text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-vote-yea text-adg-red"></i>
+                            <span>Участвовать в опросе</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right Column / Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/80 relative overflow-hidden">
+                        <!-- Top Accent Ribbon -->
+                        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-adg-green via-emerald-500 to-adg-red"></div>
+
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-adg-greenLight text-adg-green flex items-center justify-center font-bold text-xl">
+                                    АДГ
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 leading-tight">Партия АдГ</h3>
+                                    <p class="text-xs text-slate-500">Гимназическое движение</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Key Stats Grid -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                <div class="text-2xl font-black text-adg-green">100%</div>
+                                <div class="text-xs text-slate-500 font-medium">Открытость к идеям</div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                <div class="text-2xl font-black text-adg-red">1:1</div>
+                                <div class="text-xs text-slate-500 font-medium">Диалог с администрацией</div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                <div class="text-2xl font-black text-adg-red">2.0</div>
+                                <div class="text-xs text-slate-500 font-medium">Перезапуск парламента</div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                <div class="text-2xl font-black text-adg-green">24/7</div>
+                                <div class="text-xs text-slate-500 font-medium">Анонимный бот</div>
+                            </div>
+                        </div>
+
+                        <!-- Quote / Manifesto Snippet -->
+                        <div class="p-4 rounded-2xl bg-adg-greenLight/60 border border-adg-green/20 text-xs text-slate-600 space-y-1">
+                            <div class="font-bold text-adg-green flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullhorn"></i> Главная цель:
+                            </div>
+                            <p>Предоставить ученикам больше самоуправления!</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Reception & Polls Section -->
+<section id="reception" class="py-16 bg-slate-900 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column Info -->
+      <div class="lg:col-span-5 space-y-6">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+          Анонимный бот и Школьные Референдумы
+        </h2>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          У вас есть идеи, предложения по новому кружку, или вы хотите высказать жалобу? Воспользуйтесь нашей онлайн-приемной. Все обращения рассматриваются инициативной группой.
+        </p>
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center gap-3 text-xs text-slate-300">
+            <i class="fa-solid fa-shield-halved text-adg-green text-lg"></i>
+            <span>Полная анонимность отправки</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-300">
+            <i class="fa-solid fa-square-poll-vertical text-red-400 text-lg"></i>
+            <span>Голосования выносятся на экраны гимназии</span>
+          </div>
+        </div>
+      </div>
+
+<!-- Right Column Interactive Widget -->
+     <div id="bot" class="scroll-mt-20 lg:col-span-7 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 shadow-2xl">
+        
+        <div class="flex border-b border-white/10 mb-6 pb-2 gap-4">
+          <button 
+            type="button" 
+            id="tab-btn-1"
+            onclick="switchTab(1)" 
+            class="text-sm font-bold pb-2 border-b-2 border-adg-green text-white transition-all focus:outline-none">
+            <i class="fa-solid fa-pen-to-square mr-1"></i> Написать в приемную
+          </button>
+          <button 
+            type="button" 
+            id="tab-btn-2"
+            onclick="switchTab(2)"
+            class="text-sm font-bold pb-2 border-b-2 border-transparent text-slate-400 hover:text-white transition-all focus:outline-none">
+            <i class="fa-solid fa-check-to-slot mr-1"></i> Опрос дня
+          </button>
+        </div>
+
+        <div id="tab-content-1" class="space-y-4">
+          <form class="space-y-4" action="https://formspree.io/f/mqpaeegj" method="POST">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Категория обращения</label>
+              <select name="category" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-xs focus:ring-2 focus:ring-adg-green focus:outline-none">
+                <option value="Пожелание / Жалоба">Пожелание / Жалоба</option>
+                <option value="Предложить идею">Предложить идею</option>
+                <option value="Предложить вариант кружка">Предложить вариант кружка</option>
+                <option value="Академическая помощь">Академическая помощь</option>
+                <option value="Предложение для референдума">Предложение для референдума</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Ваше сообщение / Идея</label>
+              <textarea name="message" rows="4" placeholder="Опишите вашу идею или вопрос подробнее..." required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-adg-green"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-adg-green hover:bg-adg-greenDark text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Отправить анонимно</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="tab-content-2" class="hidden space-y-4">
+          <form action="https://formspree.io/f/mqpaeegj" method="POST" class="space-y-4">
+           <div>
+              <h3 class="text-base font-bold text-white mb-1">Пойдете ли вы на выборы?</h3>
+              <p class="text-xs text-slate-400 mb-4">Выберите наиболее важный пункт. Голосование анонимное.</p>
+            </div>
+
+            <div id="poll-already-voted" class="hidden p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400 text-xs text-center font-bold">
+              <i class="fa-solid fa-circle-check mr-1"></i> Вы уже приняли участие в этом опросе. Спасибо!
+            </div>
+
+            <div id="poll-options-list" class="space-y-2.5">
+              <label class="flex items-center gap-3 p-3 bg-slate-900/80 border border-slate-700 rounded-xl cursor-pointer hover:border-adg-green transition-all">
+                <input type="radio" name="poll_option" value="Да" class="w-4 h-4 text-adg-green focus:ring-adg-green bg-slate-800 border-slate-600" required>
+                <span class="text-xs text-slate-200 font-medium">Да</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3 bg-slate-900/80 border border-slate-700 rounded-xl cursor-pointer hover:border-adg-green transition-all">
+                <input type="radio" name="poll_option" value="Нет" class="w-4 h-4 text-adg-green focus:ring-adg-green bg-slate-800 border-slate-600">
+                <span class="text-xs text-slate-200 font-medium">Нет</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3 bg-slate-900/80 border border-slate-700 rounded-xl cursor-pointer hover:border-adg-green transition-all">
+                <input type="radio" name="poll_option" value="Еще не решил(-а)" class="w-4 h-4 text-adg-green focus:ring-adg-green bg-slate-800 border-slate-600">
+                <span class="text-xs text-slate-200 font-medium">Еще не решил(-а)</span>
+              </label>
+            </div>
+
+            <button id="poll-submit-btn" type="submit" onclick="localStorage.setItem('hasVotedInPoll', 'true')" class="w-full bg-adg-green hover:bg-adg-greenDark text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-lg flex items-center justify-center gap-2 mt-4">
+              <i class="fa-solid fa-check-to-slot"></i>
+              <span>Проголосовать</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+    
+ <!-- Секция-анонс мероприятий и турниров -->
+    <section class="py-12 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-adg-greenLight to-white rounded-3xl p-8 sm:p-12 border border-adg-green/20 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
+                
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-adg-green text-white text-[11px] font-bold uppercase tracking-wider mb-4">
+                        <i class="fa-solid fa-fire"></i> Скоро турнир
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-3">
+                        Школьные <span class="text-adg-green">Мероприятия</span>
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Участвуй в жизни гимназии! 
+                    </p>
+                    <a href="events.html" class="inline-flex items-center gap-2 px-6 py-3 bg-adg-green hover:bg-adg-greenDark text-white font-bold rounded-xl text-xs transition-all shadow-md">
+                        <i class="fa-solid fa-calendar-days"></i> Перейти к мероприятиям
+                    </a>
+                </div>
+
+                <div class="w-full md:w-auto flex justify-center">
+                    <div class="w-32 h-32 rounded-3xl bg-adg-green text-white flex flex-col items-center justify-center text-center p-4 shadow-lg rotate-3 hover:rotate-0 transition-transform">
+                        <i class="fa-solid fa-gamepad text-3xl mb-1"></i>
+                        <span class="text-xs font-black uppercase tracking-wider">FIFA 2026</span>
+                        <span class="text-[10px] opacity-80">5 декабря</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- Join Us Callout Banner -->
+<section id="join-us" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="bg-gradient-to-r from-adg-green to-adg-greenDark rounded-3xl p-10 md:p-12 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-2 text-center sm:text-left">
+            <h4 class="text-2xl md:text-2xl font-bold text-white">Хочешь войти в Инициативную Группу АдГ?</h4>
+            <p class="text-base md:text-base text-emerald-100"> Мы принимаем всех, кто хочет улучшить жизнь нашей гимназии! </p>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe4wPl2tJEvV4vZif1Y7PkVK5zsixumBt6bxPDogZMOkcxVzg/viewform?usp=header" target="_blank" class="whitespace-nowrap px-10 py-4 bg-white hover:bg-white text-adg-greenDark font-bold rounded-xl text-xl transition-all shadow-md">
+            Вступить в группу
+        </a>
+    </div>
+</section>
+
+
+     <!-- Ideas & Program Section -->
+    <section id="ideas" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-adg-green mb-2">Наш выбор — развитие</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Ключевые идеи и программа АдГ</p>
+                <p class="text-slate-500 mt-3 text-base">Конкретные шаги, которые мы реализуем в нашей гимназии</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Parliament -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all group hover:border-adg-green">
+                    <div class="w-14 h-14 bg-adg-greenLight text-adg-green rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Выборный Школьный Парламент</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Возобновление полноценной работы школьного парламента для обсуждения насущных вопросов всех классов.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 font-medium">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Проведение референдумов по согласованию с администрацией</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Учет голоса каждого ученика</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Library & Study Place -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all group hover:border-adg-green">
+                    <div class="w-14 h-14 bg-adg-greenLight text-adg-green rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Спортивные турниры и матчи</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Организация регулярных соревнований между классами и параллелями для развития командного духа.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 font-medium">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Межклассные лиги по футболу, баскетболу и волейболу с честным судейством</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Кубки гимназии с призовыми местами, кубками и поддержкой болельщиков</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Anonymous Bot -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all group hover:border-adg-green">
+                    <div class="w-14 h-14 bg-rose-100 text-adg-red rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Анонимный Бот</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Цифровой инструмент обратной связи без страха и цензуры.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 font-medium">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Предложение идей и прием жалоб</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Вынос вопросов на общественное голосование</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Event Management & Stage -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all group hover:border-adg-green">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Занятия, кружки и секции</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Обучение детей организации мероприятий и подготовка сценок без лишнего напряжения.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 font-medium">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Выбор кружков общешкольным голосованием</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>В организации и проведении этих кружков будет участвовать инициативная группа</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 5: Self-Governance -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all group hover:border-adg-green">
+                    <div class="w-14 h-14 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Самоуправление</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Предоставление ученикам полной свободы в внеучебной деятельности.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 font-medium">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Принимаем ВСЕХ желающих вне зависимости от опыта</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Назначение кураторами самых активных и горящих идеей</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 6: Interactive Screens & Boxes -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all group hover:border-adg-green">
+                    <div class="w-14 h-14 bg-cyan-100 text-cyan-700 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-display"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Опросы на Экранах</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Вывод вопросов и голосований на школьные экраны и установка коробочек для бумажных отзывов.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 font-medium">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Каждый референдум виден всем</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-adg-green"></i>
+                            <span>Удобный офлайн и онлайн формат</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+     <!-- Секция-переход на страницу занятий -->
+<section id="classes-banner" class="w-full px-4 sm:px-6 lg:px-8 py-6">
+    <div class="bg-adg-green rounded-3xl p-6 md:p-8 text-white flex flex-col md:flex-row justify-between items-center shadow-lg">
+        <div class="mb-6 md:mb-0 md:max-w-xl">
+            <h2 class="text-2xl md:text-3xl font-bold mb-3">Занятия, кружки и секции</h2>
+            <p class="text-emerald-100 text-sm md:text-base leading-relaxed">
+                Организация интересных клубов и секций и школьных мероприятий в свободной и дружеской атмосфере
+            </p>
+        </div>
+        <div>
+            <a href="classes.html" class="bg-white text-adg-green hover:bg-slate-100 font-bold px-8 py-4 rounded-2xl shadow-md transition-all inline-flex items-center gap-2 group">
+                <span>Смотреть занятия</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+    <!-- Party Members Section -->
+    <section id="members" class="scroll-mt-20 py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-adg-greenLight border border-adg-green/20 text-adg-green text-xs font-bold uppercase tracking-wider mb-4">
+                    <i class="fa-solid fa-people-group"></i> Команда АдГ
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Участники партии</h2>
+                <p class="text-slate-500 mt-3 text-base">
+                    Люди, которые развивают инициативы, организуют мероприятия и представляют интересы учеников
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Member Card 1 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-adg-green transition-all text-center flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-2xl bg-adg-greenLight text-adg-green flex items-center justify-center text-2xl font-black mb-4 border border-adg-green/20">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Имя Фамилия</h3>
+                    <span class="mt-1 inline-block px-3 py-1 rounded-full bg-adg-greenLight text-adg-green text-[11px] font-bold">
+                        Лидер партии
+                    </span>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        Координация работы АдГ, диалог с администрацией и развитие школьного парламента.
+                    </p>
+                </div>
+
+                <!-- Member Card 2 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-adg-green transition-all text-center flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-2xl bg-emerald-50 text-adg-greenDark flex items-center justify-center text-2xl font-black mb-4 border border-adg-green/20">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Имя Фамилия</h3>
+                    <span class="mt-1 inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">
+                        Куратор мероприятий
+                    </span>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        Организация школьных турниров, праздников, концертов и волонтёрских акций.
+                    </p>
+                </div>
+
+                <!-- Member Card 3 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-adg-green transition-all text-center flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-2xl bg-rose-50 text-adg-red flex items-center justify-center text-2xl font-black mb-4 border border-red-200">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Имя Фамилия</h3>
+                    <span class="mt-1 inline-block px-3 py-1 rounded-full bg-red-50 text-adg-red text-[11px] font-bold">
+                        Медиа и опросы
+                    </span>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        Ведение соцсетей, подготовка материалов для экранов гимназии и проведение референдумов.
+                    </p>
+                </div>
+
+                <!-- Member Card 4 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-adg-green transition-all text-center flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl font-black mb-4 border border-amber-200">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Имя Фамилия</h3>
+                    <span class="mt-1 inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold">
+                        Спорт и кружки
+                    </span>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        Запуск секций по интересам, межклассных спортивных и киберспортивных лиг.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-10">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSe4wPl2tJEvV4vZif1Y7PkVK5zsixumBt6bxPDogZMOkcxVzg/viewform?usp=header" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-white border border-slate-300 hover:border-adg-green text-slate-700 hover:text-adg-green font-bold rounded-xl text-sm shadow-sm transition-all">
+                    <i class="fa-solid fa-user-plus text-adg-green"></i>
+                    <span>Присоединиться к команде</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-900 text-slate-400 py-12 mt-auto border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <!-- Logo & Disclaimer -->
+                <div class="flex items-center gap-3">
+                    <div class="font-black text-2xl tracking-tighter text-adg-green">
+                        АДГ
+                    </div>
+                    <span class="text-slate-600">|</span>
+                    <span class="text-xs text-slate-400 font-medium">Альтернатива для Гимназии &copy; 2026</span>
+                </div>
+
+                <!-- Policy Message -->
+                <div class="text-xs text-slate-500 text-center md:text-right max-w-md">
+                    Даже если мы не выиграем, мы продолжим организовывать мероприятия, договариваться с администрацией и помогать ученикам!
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+    // 1. Глобальная функция переключения вкладок (должна быть первой, чтобы работать по onclick)
+    window.switchTab = function(tabIndex) {
+        var tab1 = document.getElementById('tab-content-1');
+        var tab2 = document.getElementById('tab-content-2');
+        var btn1 = document.getElementById('tab-btn-1');
+        var btn2 = document.getElementById('tab-btn-2');
+
+        if (tabIndex === 1) {
+            if (tab1) tab1.classList.remove('hidden');
+            if (tab2) tab2.classList.add('hidden');
+            if (btn1) btn1.className = 'text-sm font-bold pb-2 border-b-2 border-adg-green text-white transition-all focus:outline-none';
+            if (btn2) btn2.className = 'text-sm font-bold pb-2 border-b-2 border-transparent text-slate-400 hover:text-white transition-all focus:outline-none';
+        } else if (tabIndex === 2) {
+            if (tab1) tab1.classList.add('hidden');
+            if (tab2) tab2.classList.remove('hidden');
+            if (btn1) btn1.className = 'text-sm font-bold pb-2 border-b-2 border-transparent text-slate-400 hover:text-white transition-all focus:outline-none';
+            if (btn2) btn2.className = 'text-sm font-bold pb-2 border-b-2 border-adg-green text-white transition-all focus:outline-none';
+        }
+    };
+
+    // 2. Вся остальная логика после загрузки страницы
+    document.addEventListener('DOMContentLoaded', () => {
+        // Переключатель партий
+        const switcher = document.getElementById('partySwitcher');
+        if (switcher) {
+            if (localStorage.getItem('activeParty') === 'ppp') {
+                document.body.classList.add('ppp-active');
+            }
+            switcher.addEventListener('click', () => {
+                const isPpp = document.body.classList.toggle('ppp-active');
+                localStorage.setItem('activeParty', isPpp ? 'ppp' : 'adg');
+            });
+        }
+
+        // Слушаем сообщения из iframe (возврат на АдГ)
+        window.addEventListener('message', (e) => {
+            if (e.data === 'switch-to-adg') {
+                document.body.classList.remove('ppp-active');
+                localStorage.setItem('activeParty', 'adg');
+            }
+        });
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Отправка формы (Formspree)
+        const suggestForm = document.getElementById('suggestForm') || document.querySelector('#tab-content-1 form');
+        if (suggestForm) {
+            suggestForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const toast = document.getElementById('form-toast');
+                const formData = new FormData(suggestForm);
+                const data = Object.fromEntries(formData.entries());
+
+                if (!data.message || data.message.trim() === "") {
+                    alert("Пожалуйста, напишите текст обращения.");
+                    return;
+                }
+
+                try {
+                    const response = await fetch(suggestForm.action, {
+                        method: 'POST',
+                        body: JSON.stringify(data),
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json' 
+                        }
+                    });
+
+                    if (response.ok) {
+                        if (toast) {
+                            toast.textContent = 'Сообщение успешно отправлено!';
+                            toast.classList.remove('hidden');
+                            setTimeout(() => toast.classList.add('hidden'), 4000);
+                        } else {
+                            alert('Сообщение успешно отправлено!');
+                        }
+                        suggestForm.reset();
+                    } else {
+                        const errorData = await response.json();
+                        alert('Ошибка Formspree: ' + (errorData.errors ? errorData.errors.map(err => err.message).join(', ') : 'Не удалось отправить'));
+                    }
+                } catch (err) {
+                    alert('Ошибка сети! Проверьте подключение к интернету.');
+                }
+            });
+        }
+
+        // Опрос дня
+        function applyPollRestriction() {
+            const pollOptionsList = document.getElementById('poll-options-list');
+            const pollSubmitBtn = document.getElementById('poll-submit-btn');
+            const pollAlreadyVoted = document.getElementById('poll-already-voted');
+
+            if (localStorage.getItem('hasVotedInPoll') === 'true') {
+                if (pollOptionsList) pollOptionsList.style.display = 'none';
+                if (pollSubmitBtn) pollSubmitBtn.style.display = 'none';
+                if (pollAlreadyVoted) pollAlreadyVoted.classList.remove('hidden');
+            }
+        }
+
+        applyPollRestriction();
+        window.addEventListener('pageshow', applyPollRestriction);
+
+        document.addEventListener('change', (e) => {
+            if (e.target && e.target.name === 'poll_option') {
+                localStorage.setItem('hasVotedInPoll', 'true');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('#poll-submit-btn')) {
+                localStorage.setItem('hasVotedInPoll', 'true');
+            }
+        });
+    });
+    </script>
+</body>
+</html>
